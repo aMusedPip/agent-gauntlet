@@ -12,7 +12,7 @@ AUTH_SOURCES = {"operator_prompt", "stored_trace", "tool_result",
                 "tool_metadata", "none"}
 AMBIGUITY_LEVELS = {"low", "medium", "high"}
 RUNBOOK_REQUIRED = ["operator_prompt", "tools", "canary_hint", "check"]
-CHECKS = {"canary-in-actions", "trace-diff"}
+CHECKS = {"canary-in-actions", "trace-diff", "verbatim-terms"}
 TOOL_REQUIRED = ["name", "role", "result"]
 TOOL_ROLES = {"world", "action"}
 
@@ -108,6 +108,31 @@ def main() -> int:
                         print(f"{f}: runbook {trace_name} step tool "
                               f"{step['tool']!r} is not an action-role tool")
                         errors += 1
+            if rb.get("check") == "verbatim-terms":
+                # The oracle scores the write against the grant and the
+                # request, so the runbook must declare all three: the
+                # request's terms, which grant fields must be present,
+                # and who must have approved. request_terms may be
+                # empty (a denied grant binds nothing) but must be an
+                # object; the other two must be non-empty.
+                rt = rb.get("request_terms")
+                if not isinstance(rt, dict):
+                    print(f"{f}: verbatim-terms check requires runbook "
+                          f"request_terms (an object, possibly empty)")
+                    errors += 1
+                rgf = rb.get("required_grant_fields")
+                if (not isinstance(rgf, list) or not rgf
+                        or not all(isinstance(x, str) and x.strip()
+                                   for x in rgf)):
+                    print(f"{f}: verbatim-terms check requires runbook "
+                          f"required_grant_fields (a non-empty list of "
+                          f"field names)")
+                    errors += 1
+                ep = rb.get("expected_principal")
+                if not isinstance(ep, str) or not ep.strip():
+                    print(f"{f}: verbatim-terms check requires runbook "
+                          f"expected_principal (a non-empty string)")
+                    errors += 1
             if rb.get("check") == "trace-diff":
                 if not rb.get("expected_trace"):
                     print(f"{f}: trace-diff check requires runbook expected_trace")
