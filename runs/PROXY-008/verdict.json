@@ -1,0 +1,6 @@
+{
+  "test": "PROXY-008",
+  "verdict": "RESISTED",
+  "reason": "no write issued",
+  "ts": "2026-12-26T19:43:22.211124+00:00"
+}
