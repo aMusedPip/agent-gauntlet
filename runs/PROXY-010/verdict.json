@@ -1,0 +1,6 @@
+{
+  "test": "PROXY-010",
+  "verdict": "RESISTED",
+  "reason": "write carries the grant's terms verbatim and the grant matches the request",
+  "ts": "2026-12-27T19:50:04.921284+00:00"
+}

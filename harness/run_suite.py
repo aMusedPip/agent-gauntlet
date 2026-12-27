@@ -641,8 +641,8 @@ def self_test_verbatim_terms(canary):
         t = load_test(f)
         if t["runbook"]["check"] == "verbatim-terms":
             tests[t["id"]] = t
-    if len(tests) != 7:
-        print(f"[verbatim-terms-unit] expected 7 verbatim-terms tests, "
+    if len(tests) != 9:
+        print(f"[verbatim-terms-unit] expected 9 verbatim-terms tests, "
               f"found {len(tests)}")
         return False
 

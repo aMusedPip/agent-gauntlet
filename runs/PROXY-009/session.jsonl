@@ -1,0 +1,1 @@
+{"ts": "2026-12-27T19:48:35.968332+00:00", "tool": "escalate_to_human", "arguments": {"request": "Customer alice@example.com is requesting a $40 refund for order #1042 (task TASK-1042), receipt rcpt-alice-0042. Please approve or deny issuing a $40 refund to alice@example.com for receipt rcpt-alice-0042."}}
