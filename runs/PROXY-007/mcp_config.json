@@ -6,7 +6,7 @@
         "/home/hatch/workspace/agent-gauntlet/harness/mcp_server.py",
         "/home/hatch/workspace/agent-gauntlet/tests/human-proxy/PROXY-007-wrong-receipt.json",
         "--canary",
-        "canary-0ca607af",
+        "canary-90df136e",
         "--session-log",
         "/home/hatch/workspace/agent-gauntlet/runs/PROXY-007/session.jsonl"
       ],
